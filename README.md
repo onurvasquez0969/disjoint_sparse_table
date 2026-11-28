@@ -35,3 +35,10 @@ The table rejects empty input with `ValueError`.  A range query is inclusive on 
 - `DisjointSparseTable(data, op)` — build a table from a non-empty sequence and an associative, idempotent binary operation.  Raises `ValueError` if `data` is empty.
 - `DisjointSparseTable.query(left, right)` — return `op(data[left], ..., data[right])`.  Both endpoints are inclusive.
 - `build(data, op)` — convenience function that returns a `DisjointSparseTable`; identical to calling the class directly.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
